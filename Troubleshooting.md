@@ -27,6 +27,12 @@ The LPC2134 is the large IC near the centre of the board. Look for "LPC2134" pri
 
 This V2.0 board has a completely different layout and processor. ([Source: issue #258](https://github.com/UnifiedEngineering/T-962-improvements/issues/258))
 
+**❌ Incompatible STM32-based board (close-up):**
+
+![Close-up of STM32F103R chip — NOT compatible](images/stm32-incompatible-board.png)
+
+If you see the **ST logo** and **STM32F103R** marking on the main chip, your board is **not compatible**. This is a completely different MCU family (ARM Cortex-M3) from the LPC2134 (ARM7TDMI).
+
 Another V2.0 variant:
 
 ![Another V2.0 board variant](https://github.com/user-attachments/assets/f434d823-8e77-494b-92ca-0fdea3a2b54f)
