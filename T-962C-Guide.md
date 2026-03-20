@@ -6,7 +6,7 @@ This page documents firmware and hardware fixes specific to the T-962C.
 
 ## Firmware Settings
 
-Two new settings are available in the Settings menu:
+The following settings are available in the Settings menu. All settings are stored in non-volatile EEPROM and persist across power cycles.
 
 ### Bang-bang heat (0/1, default: 0)
 
@@ -21,6 +21,33 @@ This setting is **not needed** for the smaller T-962 or T-962A, which have suffi
 The oven heats to this temperature **before the reflow profile clock starts**. The serial log shows `PREHEAT` mode until the target is reached, then transitions to `REFLOW`.
 
 **Why this helps:** The T-962C's large thermal mass means starting from ambient temperature wastes profile time just warming the metalwork. Pre-heating eliminates this dead time and ensures the oven can begin tracking the profile immediately.
+
+### SPLIT Operational Mode (via serial interface)
+
+The SPLIT mode is extremely useful for the T-962C. It uses the **ambient TC average** for control until a configurable threshold temperature (e.g. 65°C), then **switches to PCB-surface thermocouple control** using the extra TC channels (TC3/TC4).
+
+To enable via serial console:
+```
+mode split
+threshold 65
+```
+
+**Why this helps:** The ambient TCs inside the oven respond slowly to heater changes due to the large cavity. By switching to a TC placed directly on the PCB surface once temperatures are high enough, the controller tracks the actual board temperature — resulting in dramatically better profile accuracy. Community tests show the PCB surface follows the profile very closely with only the expected thermal lag.
+
+Three modes are available:
+- **AMBIENT** (default) — standard control from the average of the left/right TCs
+- **MAXTEMPOVERRIDE** — if any TC reads more than the threshold above the average, it overrides as the control input (good for sensitive components)
+- **SPLIT** — ambient control below threshold, then PCB-surface TC control above it
+
+### TC Calibration
+
+- **TC offset**: adjustable in **0.10°C steps** (finer than the upstream 0.25°C steps), range ±12.7°C
+- **TC gain**: adjustable 0.10–1.90×
+- Calibration settings now apply to both the built-in ADC and **external MAX31855 thermocouple boards**
+
+### Screensaver (0-60 mins, default: 0 = off)
+
+Configurable screensaver activates after the set number of minutes of inactivity on the main menu. Press any key to wake.
 
 ## Hardware Fixes
 
