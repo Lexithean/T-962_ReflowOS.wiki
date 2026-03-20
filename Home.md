@@ -2,6 +2,9 @@ Welcome to the T-962 improvements wiki!
 
 (Some discussions started in the Hackaday thread here: http://hackaday.com/2014/11/27/improving-the-t-962-reflow-oven/ )
 
+### T-962C Users
+This fork adds support for the T-962C (largest oven). See the [[T-962C Guide]] for firmware settings and hardware fixes to address the T-962C's insufficient heating power.
+
 Image of the modification of the internal controller board to be able to do cold-junction compensation (large image if downloaded):
 ![DS18B20 temperature sensor for cold-junction compensation in the T-962 reflow oven](wiki/images/tempsensor-mod.jpg)
 
