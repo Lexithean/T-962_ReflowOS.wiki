@@ -6,7 +6,10 @@ Welcome to the T-962 improvements wiki!
 - [[Backing Up Stock Firmware]] — **do this before flashing**
 - [[Flashing the LPC21xx controller]] — how to flash the firmware
 - [[Prebuilt firmware]] — download prebuilt `.hex` files
+- [[Troubleshooting]] — common issues and fixes
 - [[Changelog]] — full release history and credits
+
+> ⚠️ **Compatibility:** This firmware requires a T-962 with the **NXP LPC2134** MCU. Some 2024+ models ship with a different processor (V2.0 board) and are **not compatible**. Check your board before flashing — see [[Troubleshooting]] for details.
 
 ### T-962C Users
 This fork adds support for the T-962C (largest oven). See the [[T-962C Guide]] for firmware settings and hardware fixes to address the T-962C's insufficient heating power.

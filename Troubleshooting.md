@@ -1,0 +1,94 @@
+# Troubleshooting
+
+Common issues encountered when upgrading and using the T-962 reflow oven.
+
+---
+
+## ⚠️ Hardware Compatibility
+
+### T-962 V2.0 Board (2024+) — NOT COMPATIBLE
+
+Some T-962 ovens manufactured from late 2024 onward ship with a **completely different motherboard** using an ATS/AMD MCU instead of the NXP LPC2134. This firmware is **not compatible** with V2.0 boards.
+
+**How to identify your board:**
+- Open the oven and check the main IC on the control board
+- If it says **LPC2134** — you're good, this firmware works
+- If you see a different chip (ATS, STM32, etc.) — this firmware will **not** work
+
+See upstream issues [#258](https://github.com/UnifiedEngineering/T-962-improvements/issues/258) and [#255](https://github.com/UnifiedEngineering/T-962-improvements/issues/255) for photos and discussion.
+
+### T-962A+ (STM32-based) — NOT COMPATIBLE
+
+The T-962A+ uses an STM32F103RBT6 MCU and is a completely different platform. This firmware only targets the LPC2134.
+
+### 3-Button T-962 Variants
+
+Some ovens ship with only 3 front-panel buttons instead of 5. Compatibility with this firmware is **unconfirmed**. If you have a 3-button variant with an LPC2134 MCU, it may work but the button mapping could be wrong.
+
+---
+
+## Blank Screen After Flashing
+
+Several users have reported a blank screen after flashing, especially on newer hardware revisions (2021+). Try the following:
+
+1. **Check your serial output** — connect a terminal at 115200 baud. If you see boot messages, the firmware is running but the display may not be initialising. Repeated reboots and power cycles have resolved this for some users.
+2. **Verify the ISP connections are disconnected** after flashing, then power-cycle
+3. **Try older firmware versions** — if v1.0.0 doesn't work, try v0.5.2 or v0.5.1 to narrow down the issue
+4. **Check for a pull-up on the reset line** — some boards benefit from a 10kΩ pull-up on `n_RESET`
+
+See upstream issues [#218](https://github.com/UnifiedEngineering/T-962-improvements/issues/218), [#227](https://github.com/UnifiedEngineering/T-962-improvements/issues/227).
+
+---
+
+## Reflow Timer Doesn't Start
+
+If the reflow profile timer stays at `000` and the profile never runs (but bake mode works fine):
+
+- **Check the RTC VBAT pin:** On some boards, pin 49 (VBAT) of the LPC2134 may be unconnected. The RTC requires VBAT to be tied to a power source. Solder a thin wire from pin 49 to the 3.3V rail. See [#220](https://github.com/UnifiedEngineering/T-962-improvements/issues/220).
+- **Check cold junction sensor:** If the DS18B20/DS18S20 is not detected, this can affect temperature readings enough to prevent the reflow profile from starting.
+
+---
+
+## Cold Junction Sensor Not Detected
+
+If you see "COLD JUNCTION NOT PRESENT" after installing a temperature sensor:
+
+- **Use DS18B20 (recommended) or DS18S20** — the DS18S20 is now hard to source
+- **The DS18S20+PAR (parasitic power version) does NOT work** — it requires a different power scheme. You must use the standard (non-PAR) version. See [#231](https://github.com/UnifiedEngineering/T-962-improvements/issues/231).
+- **Check the 4.7kΩ pull-up resistor** is correctly installed between the data line and 3.3V
+- **Verify wiring** — data, VCC, and GND must all be connected
+
+---
+
+## FlashMagic "Failed to Autobaud"
+
+If FlashMagic can't connect:
+
+1. Try a **different baud rate** — 14400 often works when 57600 doesn't
+2. Try a **modified ISP entry sequence**:
+   - Power off the oven
+   - Ground `n_ISP`
+   - Ground `n_RESET`
+   - Power on the oven
+   - Release `n_RESET`
+   - Release `n_ISP`
+3. See the full [[Flashing the LPC21xx controller]] guide
+
+---
+
+## Heater and Fan Run Together
+
+This is **normal behaviour**. The firmware's PID controller uses the fan for cooling during the profile. The fan also runs at low speed during heating to distribute air in the chamber. You can adjust the minimum fan speed in the Setup menu.
+
+---
+
+## Slow Heating / Can't Reach Target Temperature
+
+If your oven heats slowly (< 1.5°C/sec) or can't reach 245°C:
+
+- **Replace the masking tape** inside the oven with kapton tape — this is the single biggest improvement
+- **Check your IR heating tubes** — ensure all are glowing red during operation
+- **Reduce minimum fan speed** to 0–8 in the Setup menu
+- **For T-962C**: Enable bang-bang heater mode in the Setup menu (see [[T-962C Guide]])
+- **Consider the preheat feature**: Set a preheat temperature so the oven warms up before the profile timer starts
+- **Consider carbon fiber IR tubes** as a replacement — they provide better wavelength characteristics for soldering. See [#263](https://github.com/UnifiedEngineering/T-962-improvements/issues/263).
