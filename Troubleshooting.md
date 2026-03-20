@@ -15,7 +15,23 @@ Some T-962 ovens manufactured from late 2024 onward ship with a **completely dif
 - If it says **LPC2134** — you're good, this firmware works
 - If you see a different chip (ATS, STM32, etc.) — this firmware will **not** work
 
-See upstream issues [#258](https://github.com/UnifiedEngineering/T-962-improvements/issues/258) and [#255](https://github.com/UnifiedEngineering/T-962-improvements/issues/255) for photos and discussion.
+**✅ Compatible board (LPC2134):**
+
+![Compatible T-962 board with LPC2134 MCU](images/tempsensor-mod.jpg)
+
+The LPC2134 is the large IC near the centre of the board. Look for "LPC2134" printed on the chip.
+
+**❌ Incompatible V2.0 board (different MCU):**
+
+![Incompatible V2.0 motherboard — different processor](https://github.com/user-attachments/assets/1d532c57-9ce8-48e8-9524-d9156d5d3d8a)
+
+This V2.0 board has a completely different layout and processor. ([Source: issue #258](https://github.com/UnifiedEngineering/T-962-improvements/issues/258))
+
+Another V2.0 variant:
+
+![Another V2.0 board variant](https://github.com/user-attachments/assets/f434d823-8e77-494b-92ca-0fdea3a2b54f)
+
+([Source: issue #255](https://github.com/UnifiedEngineering/T-962-improvements/issues/255))
 
 ### T-962A+ (STM32-based) — NOT COMPATIBLE
 
