@@ -73,23 +73,6 @@ The factory power cord may be **14 AWG (1.6mm²)**, which is marginal at peak cu
 
 The factory wires the 6 heater elements as **3 parallel groups of 2 in series** for 230V operation. Each element sees ~120V (half of mains). This is the correct dual-voltage wiring but limits total power.
 
-### 2-Plug Rewiring (UK 240V Single Phase)
-
-Using two separate 13A circuits (different ring mains/MCBs), you can rewire for ~2.2× power:
-
-```
-  Circuit 1 (SSR 1):                    Circuit 2 (SSR 2):
-  ├── Element A at 240V (7.5A)           ├── Element D at 240V (7.5A)
-  └── Elem B+C series  (3.75A)          └── Elem E+F series  (3.75A)
-      Total: 11.25A ✅                       Total: 11.25A ✅
-```
-
-**Total: ~5450W** (vs factory ~2500W). Both SSR control inputs wire in parallel from the same GPIO pin.
-
-**Requirements:**
-- 1× additional SSR (25A or 40A, DC control / AC switching)
-- Second power cable with UK plug (2.5mm² minimum)
-- Two plugs must be on **different circuits** (different MCBs in consumer unit), or on the same ring main if total load stays under 32A
 
 ### Delta Rewiring (3-Phase Supply Only)
 
