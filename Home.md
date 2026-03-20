@@ -2,6 +2,12 @@ Welcome to the T-962 improvements wiki!
 
 (Some discussions started in the Hackaday thread here: http://hackaday.com/2014/11/27/improving-the-t-962-reflow-oven/ )
 
+### Getting Started
+- [[Backing Up Stock Firmware]] — **do this before flashing**
+- [[Flashing the LPC21xx controller]] — how to flash the firmware
+- [[Prebuilt firmware]] — download prebuilt `.hex` files
+- [[Changelog]] — full release history and credits
+
 ### T-962C Users
 This fork adds support for the T-962C (largest oven). See the [[T-962C Guide]] for firmware settings and hardware fixes to address the T-962C's insufficient heating power.
 

@@ -1,5 +1,7 @@
+> ⚠️ **Back up your stock firmware first!** See [[Backing Up Stock Firmware]] before flashing. The factory firmware is not publicly available and cannot be recovered without a backup.
+
 The latest hex file can be found here:
-https://github.com/UnifiedEngineering/T-962-improvements/releases
+https://github.com/Lexithean/T-962-upgraded/releases
 
 Flash utility:
 http://www.flashmagictool.com
@@ -47,7 +49,7 @@ When you connect the USB flash tool and oven, you need to do it this way; 1:1 do
 3. Release `n_ISP`
 4. Activate LPC2000 Flash Utility on the correct COM port
 5. Select Read Device ID and hit OK/Enter to dismiss the "please reset your board now" dialog.
-6. Dump flash or Upload new hex file
+6. Dump flash (see [[Backing Up Stock Firmware]]) or Upload new hex file
 7. Change LPC2000 COM-port to a different port (doesn't matter which one), as otherwise the program will continue to hog the COM port and you can't hook up a terminal program to it.
 8. Pull `n_RESET` low briefly again to start the software again.
 9. If running this firmware you will have debug output on the same serial port as the programming happened on but at 2Mbps,n81. (Edit. Debug output in the latest firmware appears to be 115200 N 8 1)
