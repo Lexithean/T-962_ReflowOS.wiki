@@ -75,10 +75,23 @@ If the reflow profile timer stays at `000` and the profile never runs (but bake 
 
 If you see "COLD JUNCTION NOT PRESENT" after installing a temperature sensor:
 
-- **Use DS18B20 (recommended) or DS18S20** — the DS18S20 is now hard to source
-- **The DS18S20+PAR (parasitic power version) does NOT work** — it requires a different power scheme. You must use the standard (non-PAR) version. See [#231](https://github.com/UnifiedEngineering/T-962-improvements/issues/231).
-- **Check the 4.7kΩ pull-up resistor** is correctly installed between the data line and 3.3V
-- **Verify wiring** — data, VCC, and GND must all be connected
+### Compatible Sensors
+
+| Sensor | Family Code | Notes |
+|--------|------------|-------|
+| **DS18B20** | 0x28 | ✅ **Recommended** — widely available, 12-bit resolution |
+| **DS18S20** | 0x10 | ✅ Supported — now hard to source, being discontinued |
+| **DS1822** | 0x22 | ✅ Supported — similar to DS18B20, slightly lower accuracy |
+
+> ⚠️ **DS18S20+PAR does NOT work.** The parasitic-power variant requires a different signalling scheme. Use the standard (externally powered) version only. See [#231](https://github.com/UnifiedEngineering/T-962-improvements/issues/231).
+
+For the **better thermocouple interface** (replacing the built-in thermocouples entirely), the firmware also supports the **MAX31850K** 1-wire thermocouple-to-digital converter. See [[Better thermocouple interface 2]] for details.
+
+### Wiring Checklist
+- **4.7kΩ pull-up resistor** between data line and 3.3V — required
+- **VCC** connected to 3.3V (not 5V)
+- **GND** connected to board ground
+- **Data** connected to the 1-wire bus pin on the PCB
 
 ---
 
