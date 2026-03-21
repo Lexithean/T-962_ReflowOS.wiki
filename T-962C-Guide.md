@@ -125,10 +125,9 @@ The factory power cord may be **14 AWG (1.6mm²)**, which is marginal at peak cu
 
 **Fix:** Replace with **12 AWG (2.5mm²)** or thicker power cord. At high currents, even a small voltage drop in the cord reduces heater power (P = V²/R).
 
-### 5. Disable Buzzer
+### 5. Buzzer Control
 
-- **Option A:** Desolder one transistor on the buzzer driver ([video guide](https://www.youtube.com/watch?v=EgQAnwqE44g&t=348s))
-- **Option B:** Cover the buzzer output hole with several layers of Kapton tape
+The buzzer can be controlled entirely in firmware via the **Buzzer alerts** setting in the Setup menu (or `setting 20 0` via serial). There is no need to physically disable or modify the buzzer hardware.
 
 ## Advanced: Heater Rewiring for More Power
 
