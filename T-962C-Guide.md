@@ -60,6 +60,16 @@ Two auto-tune modes are available to automatically calibrate temperature control
 
 After tuning, values are stored in non-volatile memory and used automatically on every boot. See the [Calibration](calibration) wiki page for details.
 
+### Safety & Control (v2.0.0+)
+
+| Setting | Range | Default | Description |
+|---------|-------|---------|-------------|
+| **Runaway thresh** | 0–50°C | OFF (0) | Aborts reflow if temp exceeds setpoint by this amount. Shows alarm screen |
+| **Buzzer alerts** | ON/OFF | OFF | Beeps at ramp start, peak, and cooldown transitions |
+| **Max cool rate** | 0–5.0°C/s | Unlimited (0) | Limits fan to prevent thermal shock during cooldown |
+
+These features are disabled by default. **Thermal runaway protection** is strongly recommended for unattended operation — set to 20–30°C for typical use.
+
 ### Screensaver (0-60 mins, default: 0 = off)
 
 Configurable screensaver activates after the set number of minutes of inactivity on the main menu. Press any key to wake.

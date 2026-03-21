@@ -6,6 +6,28 @@ All releases of the T-962 improved firmware, from the original Unified Engineeri
 
 ---
 
+## v2.0.0 — Safety & UX (March 2026)
+
+Four new high-impact features for safer and more transparent reflow operation.
+
+### New Features
+- **Thermal runaway protection** — If oven temperature exceeds setpoint by more than the configured threshold, reflow is immediately aborted. Shows "RUNAWAY" error screen with 2kHz alarm. Configurable 0–50°C threshold (0 = disabled)
+- **Time remaining** — Countdown timer (`-mm:ss`) displayed on the reflow graph view alongside elapsed time
+- **Audible stage alerts** — Buzzer beeps at temperature ramp start (>100°C), reflow peak (setpoint starts dropping), and cooldown entry (<100°C). Toggle on/off in settings
+- **Cooling rate control** — Limits fan speed during cooldown to prevent thermal shock on sensitive PCBs. Configurable max rate 0–5.0°C/s (0 = unlimited)
+
+### Settings
+- `Runaway thresh` — 0–50°C (0 = OFF)
+- `Buzzer alerts` — ON/OFF
+- `Max cool rate` — 0–5.0°C/s (0 = unlimited)
+
+### Technical
+- 3 new NV items (22/25 used): `SAFETY_RUNAWAY_THRESH`, `REFLOW_BUZZER_ALERTS`, `REFLOW_MAX_COOL_RATE`
+- All features disabled by default — safe for existing users
+- RAM: 26.3% | Flash: 66.5%
+
+---
+
 ## v1.1.0 — Auto-Calibration Suite (March 2026)
 
 Three new self-calibration features with live LCD temperature graphs.
