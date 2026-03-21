@@ -213,6 +213,31 @@ upload_profile('/dev/ttyUSB0', 1, [
 
 ---
 
+## IAP Flash Profiles (v2.1.0+)
+
+The LPC2134 has 128KB of flash memory. Firmware v2.1.0+ reserves the final 32KB sector (Sector 10) for reflow profile storage. This allows for up to **30 additional profiles** that persist across power cycles.
+
+> [!CAUTION]
+> **FLASH PROFILES ARE ERASED ON REFLASH.** Unlike EEPROM settings, the microcontroller's internal flash is entirely erased during the ISP flashing process. You **MUST** use the `backup` command before updating your firmware to avoid losing these profiles.
+
+### Commands
+
+| Command | Action |
+|---------|--------|
+| `list flash` | Lists all valid profiles currently stored in flash |
+| `save flash <N> <Data>,<Name>` | Saves the profile data and name to slot N (0–29) |
+| `delete flash <N>` | Erased the profile stored in flash slot N |
+| `backup` | Dumps ALL profiles (EEPROM + Flash) as restorable serial commands |
+
+### Backup & Restore Workflow
+
+1. Before updating firmware, send `backup` to the serial terminal.
+2. Copy the resulting text (starting with `# T-962 Profile Backup`) and save it to a text file.
+3. Flash the new firmware.
+4. Reconnect serial and paste the saved text into the terminal. The firmware will execute the `import profile` and `save flash` commands automatically to restore your library.
+
+---
+
 ## NV Settings Reference
 
 Settings are stored in EEPROM and persist across power cycles. Access via `list settings` and `setting <id> <value>`.

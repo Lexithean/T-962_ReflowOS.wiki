@@ -127,3 +127,20 @@ If your oven heats slowly (< 1.5°C/sec) or can't reach 245°C:
 - **For T-962C**: Enable bang-bang heater mode in the Setup menu (see [[T-962C Guide]])
 - **Consider the preheat feature**: Set a preheat temperature so the oven warms up before the profile timer starts
 - **Consider carbon fiber IR tubes** as a replacement — they provide better wavelength characteristics for soldering. See [#263](https://github.com/UnifiedEngineering/T-962-improvements/issues/263).
+
+---
+
+## Flash Profile Storage (v2.1.0+)
+
+### My flash profiles disappeared after I updated the firmware!
+
+This is **expected behavior**. Unlike EEPROM settings (which are in a separate chip), Flash profiles are stored in the LPC2134's internal program memory. When you flash new firmware, the entire 128KB flash is erased, including your profiles.
+
+**Solution:** Always run the `backup` serial command before updating. You can then paste the backup text back into the serial terminal after the update to restore your profiles.
+
+### Serial command "save flash" returns an error
+
+- Ensure you are using **Firmware v2.1.0 or later**.
+- Ensure the **slot number** is between 0 and 29.
+- Ensure the **profile data** is in the correct comma-separated format (48 temperatures).
+- If the error persists, the flash sector (Sector 10) may be non-functional, or the firmware binary may have grown too large (check your build logs for linker errors).

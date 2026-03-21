@@ -1,4 +1,6 @@
 > ⚠️ **Back up your stock firmware first!** See [[Backing Up Stock Firmware]] before flashing. The factory firmware is not publicly available and cannot be recovered without a backup.
+> 
+> ⚠️ **v2.1.0+ Users:** If you have any custom profiles stored in **Flash** (slots 0–29), they will be **ERASED** when you flash new firmware. Use the `backup` serial command first! See [[Serial Protocol]] for details.
 
 ## Download Firmware
 

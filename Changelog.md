@@ -6,6 +6,23 @@ All releases of the T-962 improved firmware, from the original Unified Engineeri
 
 ---
 
+## v2.1.0 — Dynamic Flash Profile Storage (March 2026)
+
+Introduces large-scale profile storage using the microcontroller's internal flash memory, along with backup tools.
+
+### New Features
+- **Dynamic IAP Flash Profile Storage** — Store up to 30 additional reflow profiles in the LPC2134's internal flash memory (Sector 10). These profiles scale dynamically with firmware size.
+- **Profile Backup & Restore** — New serial commands to dump all stored profiles (EEPROM and Flash) as text, allowing them to be restored after a firmware update.
+- **Linker-enforced Flash Reservation** — The firmware now reserves Sector 10 specifically for profiles; the build will fail if the firmware code grows too large, ensuring data safety.
+
+### Serial Commands
+- `save flash <N> <T1,T2,...>,<Name>` — Save current working profile to flash slot N (0-29).
+- `delete flash <N>` — Erase the profile at flash slot N.
+- `list flash` — List all valid profiles stored in flash memory.
+- `backup` — Export every stored profile (both EEPROM and Flash) in a format that can be pasted back into the terminal to restore them.
+
+---
+
 ## v2.0.0 — Safety, Serial & UX (March 2026)
 
 Comprehensive update with safety features, serial tools, and improved diagnostics.

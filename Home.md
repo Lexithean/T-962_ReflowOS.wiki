@@ -8,8 +8,11 @@ Welcome to the T-962 improvements wiki!
 - [[Prebuilt firmware]] — download prebuilt `.hex` files
 - [[Calibration]] — TC calibration, auto-tune, and settings reference
 - [[Serial Protocol]] — **developer reference**: all serial/binary commands, output formats, NV settings
-- [[Troubleshooting]] — common issues and fixes
 - [[Changelog]] — full release history and credits
+
+### New in v2.1.0 (March 2026)
+- **Dynamic Flash Profile Storage** — Store up to 30 additional profiles in the LPC2134's internal memory. See [[Serial Protocol]] for the new `save flash` and `backup` commands.
+- **Linker-enforced Code Capping** — Firmware is now strictly capped at 96KB to reserve flash sectors for your data.
 
 > ⚠️ **Compatibility:** This firmware requires a T-962 with the **NXP LPC2134** MCU. Some 2024+ models ship with a different processor (V2.0 board) and are **not compatible**. Check your board before flashing — see [[Troubleshooting]] for details.
 
