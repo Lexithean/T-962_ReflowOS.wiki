@@ -6,6 +6,8 @@ Welcome to the T-962 improvements wiki!
 - [[Backing Up Stock Firmware]] — **do this before flashing**
 - [[Flashing the LPC21xx controller]] — how to flash the firmware
 - [[Prebuilt firmware]] — download prebuilt `.hex` files
+- [[Calibration]] — TC calibration, auto-tune, and settings reference
+- [[Serial Protocol]] — **developer reference**: all serial/binary commands, output formats, NV settings
 - [[Troubleshooting]] — common issues and fixes
 - [[Changelog]] — full release history and credits
 
