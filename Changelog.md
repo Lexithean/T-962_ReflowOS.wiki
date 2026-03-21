@@ -22,6 +22,7 @@ Comprehensive update with safety features, serial tools, and improved diagnostic
 - **Profile export** — `export profile N` outputs in import-compatible format for round-trip editing
 - **Profile naming** — `name profile N <name>` renames CUSTOM profile slots (max 18 chars)
 - **Cold start detection** — Logs starting temperature and cold/warm status when entering reflow or bake mode
+- **°C/°F temperature toggle** — Display temperatures in Celsius or Fahrenheit via settings menu
 - **Updated serial help** — `help` / `?` now lists all commands
 
 ### Settings
@@ -29,6 +30,7 @@ Comprehensive update with safety features, serial tools, and improved diagnostic
 - `Buzzer alerts` — ON/OFF
 - `Max cool rate` — 0–5.0°C/s (0 = unlimited)
 - `L TC hi-off` / `R TC hi-off` — ±12.70°C high-temp offset
+- `Temp unit` — DEG C / DEG F
 
 ### Serial Commands
 - `json` — Toggle JSON output
@@ -37,9 +39,9 @@ Comprehensive update with safety features, serial tools, and improved diagnostic
 - `name profile N <name>` — Rename CUSTOM profile
 
 ### Technical
-- 5 new NV items (25/25 fully used): safety, alerts, cool rate, 2 hi-temp TC offsets
+- 6 new NV items (25/25 fully used): safety, alerts, cool rate, 2 hi-temp TC offsets, temp unit
 - All safety features enabled by default (runaway 30°C, buzzer ON)
-- RAM: 26.7% | Flash: 68.4%
+- RAM: 26.7% | Flash: 68.6%
 
 ---
 

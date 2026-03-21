@@ -242,5 +242,6 @@ Settings are stored in EEPROM and persist across power cycles. Access via `list 
 | 21 | Max cool rate | 0–50 | 0 | Max cooling °C/10s (0 = unlimited) |
 | 22 | Left TC hi-off | 0–254 | (=ID3) | High-temp offset at 200°C |
 | 23 | Right TC hi-off | 0–254 | (=ID5) | High-temp offset at 200°C |
+| 24 | Temp unit | 0/1 | 0 | 0=Celsius, 1=Fahrenheit (display only) |
 
-**Total: 24 NV items in 25 available slots (1 spare).**
+**Total: 25 NV items in 25 available slots (fully used).**
