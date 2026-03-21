@@ -109,6 +109,8 @@ Setting PID values to 0 restores the firmware defaults (Kp=20, Ki=0.016, Kd=62.5
 | `pidtune` | Run PID auto-tune (Ziegler-Nichols, 3 cycles) |
 | `json` | Toggle JSON serial output (machine-readable) |
 | `import profile N t1,t2,...` | Import text profile into CUSTOM#N (1 or 2) |
+| `export profile N` | Export profile in import-compatible format |
+| `name profile N <name>` | Rename CUSTOM#N profile (max 18 chars) |
 | `dump profile N` | Dump profile N temperature data |
 | `list profiles` | List available profiles |
 | `list settings` | Show all current settings |

@@ -6,18 +6,23 @@ All releases of the T-962 improved firmware, from the original Unified Engineeri
 
 ---
 
-## v2.0.0 — Safety & UX (March 2026)
+## v2.0.0 — Safety, Serial & UX (March 2026)
 
-Four new high-impact features for safer and more transparent reflow operation.
+Comprehensive update with safety features, serial tools, and improved diagnostics.
 
 ### New Features
 - **Thermal runaway protection** — If oven temperature exceeds setpoint by more than the configured threshold, reflow is immediately aborted. Shows "RUNAWAY" error screen with 2kHz alarm. Configurable 0–50°C threshold (0 = disabled)
+- **Heater failure detection** — Serial warning if temperature doesn't rise 5°C in 30s of full heat (broken SSR/element detection)
 - **Time remaining** — Countdown timer (`-mm:ss`) displayed on the reflow graph view alongside elapsed time
 - **Audible stage alerts** — Buzzer beeps at temperature ramp start (>100°C), reflow peak (setpoint starts dropping), and cooldown entry (<100°C). Toggle on/off in settings
 - **Cooling rate control** — Limits fan speed during cooldown to prevent thermal shock on sensitive PCBs. Configurable max rate 0–5.0°C/s (0 = unlimited)
 - **Two-point TC calibration** — Separate ambient (25°C) and high-temp (200°C) offset per TC with linear interpolation across temperature range. Settings: `L TC hi-off`, `R TC hi-off`
 - **Serial JSON output** — `json` command toggles machine-readable JSON output: `{"t":s,"tc0":C,...,"mode":"..."}`
-- **Text-based profile import** — `import profile N t1,t2,...` loads comma-separated temperatures into CUSTOM#1 or #2 without needing the binary CRC protocol
+- **Text-based profile import** — `import profile N t1,t2,...` loads comma-separated temperatures into CUSTOM#1 or #2
+- **Profile export** — `export profile N` outputs in import-compatible format for round-trip editing
+- **Profile naming** — `name profile N <name>` renames CUSTOM profile slots (max 18 chars)
+- **Cold start detection** — Logs starting temperature and cold/warm status when entering reflow or bake mode
+- **Updated serial help** — `help` / `?` now lists all commands
 
 ### Settings
 - `Runaway thresh` — 0–50°C (0 = OFF)
@@ -28,11 +33,13 @@ Four new high-impact features for safer and more transparent reflow operation.
 ### Serial Commands
 - `json` — Toggle JSON output
 - `import profile N t1,t2,...` — Text profile import
+- `export profile N` — Export profile in import-compatible format
+- `name profile N <name>` — Rename CUSTOM profile
 
 ### Technical
 - 5 new NV items (25/25 fully used): safety, alerts, cool rate, 2 hi-temp TC offsets
 - All safety features enabled by default (runaway 30°C, buzzer ON)
-- RAM: 26.4% | Flash: 67.4%
+- RAM: 26.7% | Flash: 68.4%
 
 ---
 
