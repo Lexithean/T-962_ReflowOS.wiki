@@ -45,6 +45,21 @@ Three modes are available:
 - **TC gain**: adjustable 0.10–1.90×
 - Calibration settings now apply to both the built-in ADC and **external MAX31855 thermocouple boards**
 
+**Auto-calibration (v1.1.0+):** Navigate to a TC offset row in Settings and press **S** to launch TC offset auto-calibration. The cold junction sensor is used as the reference to automatically zero both TCs. The oven must be cold (below 40°C). Also available via serial: `tccal`.
+
+### Auto-Tune (v1.1.0+)
+
+Two auto-tune modes are available to automatically calibrate temperature control. Insert a PCB for best results.
+
+| Mode | When to Use | Serial Command | How to Access in Settings |
+|------|------------|----------------|---------------------------|
+| **BB Auto-Tune** | Bang-bang mode ON | `bbtune` | Press S on BB offset rows |
+| **PID Auto-Tune** | Bang-bang mode OFF | `pidtune` | Press S on PID Kp/Ki/Kd rows |
+
+**BB Auto-Tune** runs 3 heat/cool cycles, measures overshoot/undershoot, and stores anticipatory offsets. **PID Auto-Tune** uses the Ziegler-Nichols relay method to calculate optimal Kp/Ki/Kd gains over 3 oscillation cycles. Both show a live temperature graph during operation.
+
+After tuning, values are stored in non-volatile memory and used automatically on every boot. See the [Calibration](calibration) wiki page for details.
+
 ### Screensaver (0-60 mins, default: 0 = off)
 
 Configurable screensaver activates after the set number of minutes of inactivity on the main menu. Press any key to wake.

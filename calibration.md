@@ -1,22 +1,84 @@
-there's 4 settings for calibration
+# Calibration
 
-* left TC gain
-* left TC offset
-* right TC gain
-* right TC offset
+The firmware includes both manual and automatic calibration options. Automatic calibration is recommended for most users.
 
-the formula in code is 
+## Auto-Calibration (Recommended)
+
+Three auto-calibration features are available from the **Settings menu** (press S on the relevant rows) or via **serial commands**.
+
+### TC Offset Auto-Calibration
+
+Automatically zeros both thermocouples using the cold junction sensor (DS18B20) as a reference.
+
+**Requirements:**
+- Cold junction sensor must be installed
+- Oven must be cold (below 40°C) and not recently used
+
+**How to run:**
+1. **Settings menu:** Navigate to the "Left TC offs." or "Right TC offs." row and press **S**
+2. **Serial:** Send `tccal`
+
+The screen shows live CJ reference and TC readings. Press **CAL** (F1) to calibrate. The firmware compares both TC readings to the cold junction reference and stores the offset corrections.
+
+### Bang-Bang Auto-Tune
+
+Automatically measures thermal overshoot and undershoot to calibrate anticipatory offsets for bang-bang heater mode.
+
+**Requirements:**
+- Bang-bang mode must be enabled
+- Insert a PCB (or representative thermal mass) for best results
+
+**How to run:**
+1. **Settings menu:** Navigate to any bang-bang row (BB heat offset, BB cool offset) and press **S**
+2. **Serial:** Send `bbtune`
+
+The firmware runs 3 heat/cool cycles (heating to 200°C, cooling to 150°C), measuring peak overshoot and trough undershoot. A live temperature graph shows progress. Results are stored as offsets that cut the heater and fan early to reduce overshoot.
+
+### PID Auto-Tune (Ziegler-Nichols)
+
+Automatically calculates optimal PID gains (Kp, Ki, Kd) using the Ziegler-Nichols relay method.
+
+**Requirements:**
+- Bang-bang mode must be **OFF** (PID mode)
+- Insert a PCB (or representative thermal mass) for best results
+
+**How to run:**
+1. **Settings menu:** Navigate to any PID row (PID Kp, PID Ki, PID Kd) and press **S**
+2. **Serial:** Send `pidtune`
+
+The firmware applies relay feedback (full heat on/off) around 200°C, measures 3 oscillation cycles (period and amplitude), then uses the Ziegler-Nichols formulas to compute optimal gains. A live temperature graph shows the oscillations. Results are stored and loaded on every boot.
+
+---
+
+## Manual Calibration
+
+There are 4 manual calibration settings in the Settings menu:
+
+* Left TC gain (0.10–1.90×)
+* Left TC offset (±12.7°C in 0.10°C steps)
+* Right TC gain (0.10–1.90×)
+* Right TC offset (±12.7°C in 0.10°C steps)
+
+The formula used in code:
 
     left  = (left  * leftgain)  + leftoffset
     right = (right * rightgain) + rightoffset
     act   = (left + right) / 2
 
-so in theory you should be able to calibrate the oven by running a profile, and dumping the values via serialport, while at the same time measuring with a known good temperature sensor taped to the pcb
+For manual calibration, run a profile while dumping values via serial port and comparing with a known-good temperature sensor taped to the PCB.
 
-here's some code that does that with a Uni-T ut181a
+Here's some code that does that with a Uni-T UT181A:
 
  https://gist.github.com/aep/03db148e01796316018ca241f6825d88
 
-remember to set gains to 1 and offsets to zero before doing that, so you can then match the curves in matlab/octave using the above formula
+Remember to set gains to 1 and offsets to zero before calibrating, so you can match the curves in MATLAB/Octave using the above formula.
 
-for some reason in reality the offset is different tho. i had to set them to half the value than in matlab to get a good curve. some experimentation is required 
+### Additional Manual Settings (v1.1.0+)
+
+- **BB heat offset** (0–25°C): How early to cut heaters before reaching setpoint
+- **BB cool offset** (0–25°C): How early to cut fan before reaching setpoint
+- **PID Kp** (0–127.0 in 0.5 steps): Proportional gain
+- **PID Ki** (0–0.508 in 0.002 steps): Integral gain
+- **PID Kd** (0–127.0 in 0.5 steps): Derivative gain
+
+Setting PID values to 0 restores the firmware defaults (Kp=20, Ki=0.016, Kd=62.5).

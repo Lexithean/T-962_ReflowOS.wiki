@@ -6,6 +6,30 @@ All releases of the T-962 improved firmware, from the original Unified Engineeri
 
 ---
 
+## v1.1.0 — Auto-Calibration Suite (March 2026)
+
+Three new self-calibration features with live LCD temperature graphs.
+
+### New Features
+- **Bang-bang auto-tune** — 3-cycle heat/cool measurement automatically calibrates anticipatory heater/fan offsets, reducing overshoot and undershoot in bang-bang mode
+- **PID auto-tune** — Ziegler-Nichols relay method measures oscillation period and amplitude over 3 cycles, computes and stores optimal Kp/Ki/Kd gains
+- **TC offset auto-calibration** — Uses cold junction sensor as reference at ambient temperature to auto-zero both thermocouple offsets
+- **Live temperature graphs** — Rolling 110-sample temperature trace with bordered graph area and dashed target lines during BB and PID tuning
+- **Serial calibration commands** — `bbtune`, `pidtune`, `tccal` for headless auto-calibration via UART
+
+### Improvements
+- **Dual-offset bang-bang control** — Separate heat and cool offsets with dead zone for smoother temperature regulation
+- **Stored PID tuning** — Auto-tuned or manually adjusted Kp/Ki/Kd values persist across power cycles
+- **Setup menu entries** — BB heat/cool offsets (0–25°C) and PID Kp/Ki/Kd all adjustable in setup
+- **PCB prompt** — Tune screens remind users to insert a PCB for realistic thermal mass calibration
+
+### Technical
+- 5 new NV items (19/25 used): `REFLOW_BB_HEAT_OFFSET`, `REFLOW_BB_COOL_OFFSET`, `PID_TUNE_KP`, `PID_TUNE_KI`, `PID_TUNE_KD`
+- TC offset cal reuses existing NV items — no additional storage needed
+- RAM: 26.2% | Flash: 65.3%
+
+---
+
 ## v1.0.0 — Lexithean Fork (March 2026)
 
 First release of the Lexithean fork. Merges 9 unmerged upstream PRs plus new T-962C-specific features.
