@@ -215,7 +215,7 @@ upload_profile('/dev/ttyUSB0', 1, [
 
 ## IAP Flash Profiles (v2.1.0+)
 
-The LPC2134 has 128KB of flash memory. Firmware v2.1.0+ reserves the final 32KB sector (Sector 10) for reflow profile storage. This allows for up to **30 additional profiles** that persist across power cycles.
+The LPC2134 has 128KB of flash memory. Firmware v2.1.0+ reserves the final 8KB sector (Sector 19) for reflow profile storage. This allows for up to **30 additional profiles** that persist across power cycles.
 
 > [!CAUTION]
 > **FLASH PROFILES ARE ERASED ON REFLASH.** Unlike EEPROM settings, the microcontroller's internal flash is entirely erased during the ISP flashing process. You **MUST** use the `backup` command before updating your firmware to avoid losing these profiles.

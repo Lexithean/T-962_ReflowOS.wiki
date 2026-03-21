@@ -143,4 +143,4 @@ This is **expected behavior**. Unlike EEPROM settings (which are in a separate c
 - Ensure you are using **Firmware v2.1.0 or later**.
 - Ensure the **slot number** is between 0 and 29.
 - Ensure the **profile data** is in the correct comma-separated format (48 temperatures).
-- If the error persists, the flash sector (Sector 10) may be non-functional, or the firmware binary may have grown too large (check your build logs for linker errors).
+- If the error persists, the flash sector (Sector 19) may be non-functional, or the firmware binary may have grown too large (check your build logs for linker errors).
