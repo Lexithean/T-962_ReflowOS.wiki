@@ -47,6 +47,8 @@ Three modes are available:
 
 **Auto-calibration (v1.1.0+):** Navigate to a TC offset row in Settings and press **S** to launch TC offset auto-calibration. The cold junction sensor is used as the reference to automatically zero both TCs. The oven must be cold (below 40°C). Also available via serial: `tccal`.
 
+**Two-point calibration (v2.0.0+):** For better high-temp accuracy, set `L TC hi-off` / `R TC hi-off` to correct offset at 200°C. The firmware interpolates between ambient and high-temp offsets automatically. See [Calibration](calibration) wiki for procedure.
+
 ### Auto-Tune (v1.1.0+)
 
 Two auto-tune modes are available to automatically calibrate temperature control. Insert a PCB for best results.

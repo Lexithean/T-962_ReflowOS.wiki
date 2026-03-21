@@ -15,16 +15,24 @@ Four new high-impact features for safer and more transparent reflow operation.
 - **Time remaining** — Countdown timer (`-mm:ss`) displayed on the reflow graph view alongside elapsed time
 - **Audible stage alerts** — Buzzer beeps at temperature ramp start (>100°C), reflow peak (setpoint starts dropping), and cooldown entry (<100°C). Toggle on/off in settings
 - **Cooling rate control** — Limits fan speed during cooldown to prevent thermal shock on sensitive PCBs. Configurable max rate 0–5.0°C/s (0 = unlimited)
+- **Two-point TC calibration** — Separate ambient (25°C) and high-temp (200°C) offset per TC with linear interpolation across temperature range. Settings: `L TC hi-off`, `R TC hi-off`
+- **Serial JSON output** — `json` command toggles machine-readable JSON output: `{"t":s,"tc0":C,...,"mode":"..."}`
+- **Text-based profile import** — `import profile N t1,t2,...` loads comma-separated temperatures into CUSTOM#1 or #2 without needing the binary CRC protocol
 
 ### Settings
 - `Runaway thresh` — 0–50°C (0 = OFF)
 - `Buzzer alerts` — ON/OFF
 - `Max cool rate` — 0–5.0°C/s (0 = unlimited)
+- `L TC hi-off` / `R TC hi-off` — ±12.70°C high-temp offset
+
+### Serial Commands
+- `json` — Toggle JSON output
+- `import profile N t1,t2,...` — Text profile import
 
 ### Technical
-- 3 new NV items (22/25 used): `SAFETY_RUNAWAY_THRESH`, `REFLOW_BUZZER_ALERTS`, `REFLOW_MAX_COOL_RATE`
-- All features disabled by default — safe for existing users
-- RAM: 26.3% | Flash: 66.5%
+- 5 new NV items (25/25 fully used): safety, alerts, cool rate, 2 hi-temp TC offsets
+- All safety features enabled by default (runaway 30°C, buzzer ON)
+- RAM: 26.4% | Flash: 67.4%
 
 ---
 

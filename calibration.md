@@ -20,6 +20,21 @@ Automatically zeros both thermocouples using the cold junction sensor (DS18B20) 
 
 The screen shows live CJ reference and TC readings. Press **CAL** (F1) to calibrate. The firmware compares both TC readings to the cold junction reference and stores the offset corrections.
 
+### Two-Point TC Calibration (Manual)
+
+For better accuracy across the full temperature range, you can set a **high-temperature offset** in addition to the ambient offset. The firmware linearly interpolates between the two offsets based on current temperature.
+
+**Settings:**
+- `L TC hi-off` / `R TC hi-off` — High-temp offset at 200°C (±12.70°C range)
+
+**How to calibrate:**
+1. Run TC offset auto-calibration (or set `Left TC offs.` / `Right TC offs.` manually) at ambient temperature
+2. Place a reference thermometer on the PCB
+3. Run a reflow to ~200°C and note the difference between the reference and TC readings
+4. Set `L TC hi-off` / `R TC hi-off` to correct the error at high temperature
+
+The firmware interpolates: at 25°C the ambient offset is used, at 200°C the high-temp offset is used, and temperatures in between are linearly blended.
+
 ### Bang-Bang Auto-Tune
 
 Automatically measures thermal overshoot and undershoot to calibrate anticipatory offsets for bang-bang heater mode.
@@ -82,3 +97,19 @@ Remember to set gains to 1 and offsets to zero before calibrating, so you can ma
 - **PID Kd** (0–127.0 in 0.5 steps): Derivative gain
 
 Setting PID values to 0 restores the firmware defaults (Kp=20, Ki=0.016, Kd=62.5).
+
+---
+
+## Serial Commands Reference
+
+| Command | Description |
+|---------|-------------|
+| `tccal` | Auto-calibrate TC offsets using cold junction sensor |
+| `bbtune` | Run bang-bang auto-tune (3 heat/cool cycles) |
+| `pidtune` | Run PID auto-tune (Ziegler-Nichols, 3 cycles) |
+| `json` | Toggle JSON serial output (machine-readable) |
+| `import profile N t1,t2,...` | Import text profile into CUSTOM#N (1 or 2) |
+| `dump profile N` | Dump profile N temperature data |
+| `list profiles` | List available profiles |
+| `list settings` | Show all current settings |
+| `setting N value` | Set setting N to value |
