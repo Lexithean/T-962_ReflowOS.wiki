@@ -2,7 +2,7 @@
 > 
 > ⚠️ **v2.1.0+ Users:** If you have any custom profiles stored in **Flash** (slots 0–29), they will be **ERASED** when you flash new firmware. Use the `backup` serial command first! See [[Serial Protocol]] for details.
 >
-> ⚠️ **Upgrading from stock or pre-v2.0 firmware:** The original factory firmware and older versions of the upstream UnifiedEngineering firmware use a different EEPROM layout. ReflowOS will **misinterpret** existing values as incorrect settings (wrong TC offsets, fan speeds, profile data, etc.). After your first boot, go into the settings menu and verify all values are sensible, particularly TC offsets and operational mode. A factory reset (erasing EEPROM) is recommended if you see strange behaviour.
+> ⚠️ **Upgrading from stock or pre-v2.0 firmware:** The original factory firmware and older versions of the upstream UnifiedEngineering firmware use a different EEPROM layout. ReflowOS will **misinterpret** existing values as incorrect settings (wrong TC offsets, fan speeds, profile data, etc.). After flashing, connect via serial (115200 baud) and run `factory reset` to clear all settings to safe defaults. You will need to reconfigure your TC offsets and other settings afterwards.
 
 ## Download Firmware
 
@@ -146,6 +146,7 @@ Settings:
 1. Power-cycle the oven
 2. The new firmware should boot with a version string on screen
 3. Debug serial output is available at **115200 baud, 8N1** on the same serial port
+4. **If upgrading from stock or pre-v2.0 firmware:** connect via serial and run `factory reset` to clear stale EEPROM values, then reconfigure your settings
 
 ## Troubleshooting
 

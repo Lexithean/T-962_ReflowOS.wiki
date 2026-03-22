@@ -74,6 +74,7 @@ Values beyond 48 are ignored. Missing values are zero-filled.
 | `set OpThresh <0-255>` | Mode threshold in °C | `set OpThresh 10` |
 | `get OpMode` | Print current operational mode | |
 | `get OpThresh` | Print current mode threshold | |
+| `factory reset` | Clear all settings to defaults and rewrite EEPROM | **Recommended** after upgrading from stock or pre-v2.0 firmware |
 
 ### Calibration
 
