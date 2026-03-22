@@ -49,13 +49,6 @@ Three modes are available:
 
 **Two-point calibration (v2.0.0+):** For better high-temp accuracy, set `L TC hi-off` / `R TC hi-off` to correct offset at 200°C. The firmware interpolates between ambient and high-temp offsets automatically. See [Calibration](calibration) wiki for procedure.
 
-### Flash Profile Storage (v2.1.0+)
-
-The T-962C often requires many different profiles for various board sizes and thermal masses. v2.1.0+ adds support for up to **30 additional "Flash" profiles** stored in the microcontroller's internal memory (Sector 19, 8KB).
-
-> [!WARNING]
-> **Flash profiles are erased when you update the firmware.** Always use the `backup` serial command to dump your library before flashing a new version. See the [[Serial Protocol]] wiki for the restoration workflow.
-
 ### Auto-Tune (v1.1.0+)
 
 Two auto-tune modes are available to automatically calibrate temperature control. Insert a PCB for best results.

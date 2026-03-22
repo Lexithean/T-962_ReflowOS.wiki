@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Common issues encountered when upgrading and using the T-962 reflow oven.
+Common issues encountered when upgrading and using **T-962 ReflowOS**.
 
 ---
 
@@ -25,7 +25,7 @@ The LPC2134 is the large IC near the centre of the board. Look for "LPC2134" pri
 
 ![Incompatible V2.0 motherboard — different processor](https://github.com/user-attachments/assets/1d532c57-9ce8-48e8-9524-d9156d5d3d8a)
 
-This V2.0 board has a completely different layout and processor. ([Source: issue #258](https://github.com/UnifiedEngineering/T-962-improvements/issues/258))
+This V2.0 board has a completely different layout and processor. ([Source: issue #258](https://github.com/UnifiedEngineering/T-962_ReflowOS/issues/258))
 
 **❌ Incompatible STM32-based board (close-up):**
 
@@ -37,7 +37,7 @@ Another V2.0 variant:
 
 ![Another V2.0 board variant](https://github.com/user-attachments/assets/f434d823-8e77-494b-92ca-0fdea3a2b54f)
 
-([Source: issue #255](https://github.com/UnifiedEngineering/T-962-improvements/issues/255))
+([Source: issue #255](https://github.com/UnifiedEngineering/T-962_ReflowOS/issues/255))
 
 ### T-962A+ (STM32-based) — NOT COMPATIBLE
 
@@ -58,7 +58,7 @@ Several users have reported a blank screen after flashing, especially on newer h
 3. **Try older firmware versions** — if v1.0.0 doesn't work, try v0.5.2 or v0.5.1 to narrow down the issue
 4. **Check for a pull-up on the reset line** — some boards benefit from a 10kΩ pull-up on `n_RESET`
 
-See upstream issues [#218](https://github.com/UnifiedEngineering/T-962-improvements/issues/218), [#227](https://github.com/UnifiedEngineering/T-962-improvements/issues/227).
+See upstream issues [#218](https://github.com/UnifiedEngineering/T-962_ReflowOS/issues/218), [#227](https://github.com/UnifiedEngineering/T-962_ReflowOS/issues/227).
 
 ---
 
@@ -66,7 +66,7 @@ See upstream issues [#218](https://github.com/UnifiedEngineering/T-962-improveme
 
 If the reflow profile timer stays at `000` and the profile never runs (but bake mode works fine):
 
-- **Check the RTC VBAT pin:** On some boards, pin 49 (VBAT) of the LPC2134 may be unconnected. The RTC requires VBAT to be tied to a power source. Solder a thin wire from pin 49 to the 3.3V rail. See [#220](https://github.com/UnifiedEngineering/T-962-improvements/issues/220).
+- **Check the RTC VBAT pin:** On some boards, pin 49 (VBAT) of the LPC2134 may be unconnected. The RTC requires VBAT to be tied to a power source. Solder a thin wire from pin 49 to the 3.3V rail. See [#220](https://github.com/UnifiedEngineering/T-962_ReflowOS/issues/220).
 - **Check cold junction sensor:** If the DS18B20/DS18S20 is not detected, this can affect temperature readings enough to prevent the reflow profile from starting.
 
 ---
@@ -83,7 +83,7 @@ If you see "COLD JUNCTION NOT PRESENT" after installing a temperature sensor:
 | **DS18S20** | 0x10 | ✅ Supported — now hard to source, being discontinued |
 | **DS1822** | 0x22 | ✅ Supported — similar to DS18B20, slightly lower accuracy |
 
-> ⚠️ **DS18S20+PAR does NOT work.** The parasitic-power variant requires a different signalling scheme. Use the standard (externally powered) version only. See [#231](https://github.com/UnifiedEngineering/T-962-improvements/issues/231).
+> ⚠️ **DS18S20+PAR does NOT work.** The parasitic-power variant requires a different signalling scheme. Use the standard (externally powered) version only. See [#231](https://github.com/UnifiedEngineering/T-962_ReflowOS/issues/231).
 
 For the **better thermocouple interface** (replacing the built-in thermocouples entirely), the firmware also supports the **MAX31850K** 1-wire thermocouple-to-digital converter. See [[Better thermocouple interface 2]] for details.
 
@@ -126,21 +126,6 @@ If your oven heats slowly (< 1.5°C/sec) or can't reach 245°C:
 - **Reduce minimum fan speed** to 0–8 in the Setup menu
 - **For T-962C**: Enable bang-bang heater mode in the Setup menu (see [[T-962C Guide]])
 - **Consider the preheat feature**: Set a preheat temperature so the oven warms up before the profile timer starts
-- **Consider carbon fiber IR tubes** as a replacement — they provide better wavelength characteristics for soldering. See [#263](https://github.com/UnifiedEngineering/T-962-improvements/issues/263).
+- **Consider carbon fiber IR tubes** as a replacement — they provide better wavelength characteristics for soldering. See [#263](https://github.com/UnifiedEngineering/T-962_ReflowOS/issues/263).
 
----
 
-## Flash Profile Storage (v2.1.0+)
-
-### My flash profiles disappeared after I updated the firmware!
-
-This is **expected behavior**. Unlike EEPROM settings (which are in a separate chip), Flash profiles are stored in the LPC2134's internal program memory. When you flash new firmware, the entire 128KB flash is erased, including your profiles.
-
-**Solution:** Always run the `backup` serial command before updating. You can then paste the backup text back into the serial terminal after the update to restore your profiles.
-
-### Serial command "save flash" returns an error
-
-- Ensure you are using **Firmware v2.1.0 or later**.
-- Ensure the **slot number** is between 0 and 29.
-- Ensure the **profile data** is in the correct comma-separated format (48 temperatures).
-- If the error persists, the flash sector (Sector 19) may be non-functional, or the firmware binary may have grown too large (check your build logs for linker errors).

@@ -1,13 +1,13 @@
 # Open TC and USB Extension Board
 ### MAX31850K TC Amplifier Board and FT232RL USB/UART Bridge /w Support for 2 external TCs
 
-![PCB](https://raw.githubusercontent.com/robbeh81/T-962-improvements/master/Extension_Board/pcb.png)
+![PCB](https://raw.githubusercontent.com/robbeh81/T-962_ReflowOS/master/Extension_Board/pcb.png)
 
 This board is designed to provide a starting point for anyone who wants to etch his/her own PCB. Some vias might me obsolete if you obtain professionally made PCB.
 
 # Gerber Files
 
-[Download](https://github.com/robbeh81/T-962-improvements/tree/master/Extension_Board)
+[Download](https://github.com/robbeh81/T-962_ReflowOS/tree/master/Extension_Board)
 
 # Parts List (BOM) for the Extension Board:
 

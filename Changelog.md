@@ -1,25 +1,59 @@
 # Changelog
 
-All releases of the T-962 improved firmware, from the original Unified Engineering project through to this fork.
+All releases of **T-962 ReflowOS**, from the original Unified Engineering project through to this fork.
 
-> Firmware downloads: [Releases page](https://github.com/Lexithean/T-962-upgraded/releases)
+> Firmware downloads: [Releases page](https://github.com/Lexithean/T-962_ReflowOS/releases)
 
 ---
 
-## v2.1.0 — Dynamic Flash Profile Storage (March 2026)
+## v2.2.1 — Boot Crash Fix & Stability (March 2026)
 
-Introduces large-scale profile storage using the microcontroller's internal flash memory, along with backup tools.
+Critical bug fix release. Resolves the Data Abort boot loop that prevented the oven from starting.
+
+### Bug Fixes
+- **Fixed DABT boot crash** — `Sensor_ValidateNV()` loaded the `OP_MODE` setting from EEPROM without bounds checking. On a freshly cleared EEPROM (value 255), `Sensor_printOpMode()` indexed out of bounds on a 3-element array, causing a Data Abort exception on the ARM7TDMI. Now clamps `OP_MODE` to valid range 0–2, defaulting to `AMBIENT`.
+- **I2C bus timeout** — `I2C_Xfer()` had a bare busy-wait with no timeout. If the I2C bus stalled (e.g. missing SC18IS602B chip), the CPU would hang. Added a ~50ms timeout that forces a STOP condition and returns an error.
+- **`MODE_THRESH` default** — Uninitialized EEPROM value (255) for mode threshold now defaults to 5°C.
+
+---
+
+## v2.2.0 — Analytics & Reliability (March 2026)
+
+Professional-grade feedback and hardware reliability improvements.
 
 ### New Features
-- **Dynamic IAP Flash Profile Storage** — Store up to 30 additional reflow profiles in the LPC2134's internal flash memory (Sector 19, 8KB). These profiles scale dynamically with firmware size.
-- **Profile Backup & Restore** — New serial commands to dump all stored profiles (EEPROM and Flash) as text, allowing them to be restored after a firmware update.
-- **Linker-enforced Flash Reservation** — The firmware now reserves Sector 10 specifically for profiles; the build will fail if the firmware code grows too large, ensuring data safety.
+- **Post-Reflow Analytics** — The reflow completion screen now displays a detailed performance summary including Peak Temperature, Time Above Liquidus (TAL > 217°C), and Max Ramp Rate.
+- **Enhanced Audio Feedback** — Added distinct, multi-note buzzer melodies for cycle success and safety alarms. Respects the `Buzzer alerts` setting.
+- **Fan Kickstart** — New setting to pulse the cooling fan at 100% for 250ms upon activation, preventing low-speed stalls.
+- **Improved Safety UI** — Explicitly displays "SAFETY ABORT" (instead of "REFLOW COMPLETE") when a thermal runaway event occurs.
 
-### Serial Commands
-- `save flash <N> <T1,T2,...>,<Name>` — Save current working profile to flash slot N (0-29).
-- `delete flash <N>` — Erase the profile at flash slot N.
-- `list flash` — List all valid profiles stored in flash memory.
-- `backup` — Export every stored profile (both EEPROM and Flash) in a format that can be pasted back into the terminal to restore them.
+### Bug Fixes
+- **State Reset Logic** — Fixed a bug where analytics data and "Done" status could persist between reflow cycles.
+- **Code Stability** — Resolved several syntax and logic inconsistencies in the core reflow module.
+
+---
+
+## v2.1.1 — Brand Launch & Legal Disclaimer (March 2026)
+
+Finalizes the project transition to **T-962 ReflowOS**, including **Schemara** branding and formal liability documentation.
+
+### New Features
+- **Project Rebranding** — Successfully transitioned from the legacy "T-962-improvements" name to **T-962 ReflowOS**.
+- **High-Impact Splash Screen** — New 128x64 boot logo featuring a 42x42 Schemara icon and optimized dual-font typography (Tahoma/Verdana).
+- **Liability Disclaimer** — Added a prominent legal disclaimer to the README and Wiki clarifying no liability for damages and no professional support.
+
+---
+
+## v2.1.0 — Profile Backup & Restore (March 2026)
+
+Added serial commands for profile management.
+
+> [!NOTE]
+> The Dynamic IAP Flash Profile Storage feature originally released in v2.1.0 was **removed in v2.2.0** because the LPC2134 has only 11 flash sectors (0–10). The feature also consumed ~4KB of the 16KB RAM. Profile storage is limited to the 2 CUSTOM EEPROM slots.
+
+### Features Retained
+- **Profile Backup & Restore** — `backup` serial command exports EEPROM profiles as restorable text.
+- **Text-based profile import/export** — `import profile`, `export profile` for CUSTOM#1 and #2.
 
 ---
 
@@ -123,7 +157,7 @@ ImNoahDev, KLEYNOD, Smashcat, radensb, ardiehl, maxgerhardt, mcapdeville, george
 
 ## Upstream Releases (Unified Engineering)
 
-The following releases were made by the original [Unified Engineering](https://github.com/UnifiedEngineering/T-962-improvements) project. Prebuilt `.hex` files for these versions are available on their [releases page](https://github.com/UnifiedEngineering/T-962-improvements/releases).
+The following releases were made by the original [Unified Engineering](https://github.com/UnifiedEngineering/T-962_ReflowOS) project. Prebuilt `.hex` files for these versions are available on their [releases page](https://github.com/UnifiedEngineering/T-962_ReflowOS/releases).
 
 ---
 
@@ -211,7 +245,7 @@ This project would not exist without the contributions of many people:
 |---|---|
 | [Werner Johansson / Unified Engineering](https://github.com/UnifiedEngineering) | Original improved firmware, PID control, 1-wire support |
 | [ImNoahDev](https://github.com/ImNoahDev) | T-962C bang-bang heater control, preheat phase, fork maintenance |
-| [KLEYNOD](https://github.com/UnifiedEngineering/T-962-improvements/issues/267) | Bang-bang heating concept, delta rewiring research |
+| [KLEYNOD](https://github.com/UnifiedEngineering/T-962_ReflowOS/issues/267) | Bang-bang heating concept, delta rewiring research |
 | [Smashcat](https://github.com/Smashcat) | UI improvements, screensaver, About screen |
 | [radensb](https://github.com/radensb) | SPLIT/MAXTEMPOVERRIDE modes, binary command interface |
 | [jieter](https://github.com/jieter) | Serial interface, setup menu, code cleanup, CI |

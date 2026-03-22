@@ -33,7 +33,7 @@ Temperature sensor wiring to PCB.
 Add 4K7 resistor and wires to pads as shown.
 Red wire: 1-wire signal.  Black wire: ground.
 
-Note: This is only for Variant A.  Units with terminal block should use directions [here](https://github.com/UnifiedEngineering/T-962-improvements/wiki).
+Note: This is only for Variant A.  Units with terminal block should use directions [here](https://github.com/UnifiedEngineering/T-962_ReflowOS/wiki).
 ![Temp sensor wiring](http://i36.photobucket.com/albums/e2/waldo3000/sensorwiring_zps9b1405e7.jpg)
 
 

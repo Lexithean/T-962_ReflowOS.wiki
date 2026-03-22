@@ -48,5 +48,5 @@ What I needed to do is:
 
 ### Caveats
 1. Connecting with telnet didn't work for me, because it terminates lines with <CR><LF> or <CR><NUL>, and UE firmware expects only <LF>
-1. using "terminals" that send data as you type won't work either, because of [#131](/UnifiedEngineering/T-962-improvements/issues/131). nc works fine.
+1. using "terminals" that send data as you type won't work either, because of [#131](/UnifiedEngineering/T-962_ReflowOS/issues/131). nc works fine.
 

@@ -4,7 +4,7 @@
 
 ## Download Firmware
 
-The latest prebuilt `.hex` file: https://github.com/Lexithean/T-962-upgraded/releases
+The latest prebuilt `.hex` file: https://github.com/Lexithean/T-962_ReflowOS/releases
 
 ## What You Need
 

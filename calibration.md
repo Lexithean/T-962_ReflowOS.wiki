@@ -65,6 +65,18 @@ The firmware applies relay feedback (full heat on/off) around 200°C, measures 3
 
 ---
 
+## Post-Reflow Analytics (v2.2.0+)
+
+At the end of every reflow cycle, the oven displays a summary of the measured performance on the LCD:
+
+- **Peak Temperature**: The highest temperature reached (average of both TCs).
+- **Time Above Liquidus (TAL)**: Total seconds spent above 217°C (standard lead-free liquidus).
+- **Max Ramp Rate**: The steepest temperature rise measured over any 10-second window during the ramp phases.
+
+This information is critical for verifying that your calibration and profiles are meeting the solder paste manufacturer's specifications.
+
+---
+
 ## Manual Calibration
 
 There are 4 manual calibration settings in the Settings menu:

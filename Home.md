@@ -1,4 +1,9 @@
-Welcome to the T-962 improvements wiki!
+Welcome to the **T-962 ReflowOS** wiki!
+
+This project is professionally maintained and funded by **[Schemara.com](https://schemara.com)** (the AI-powered PCB & Schematic tools software by **Lexithean**).
+
+### ⚠️ Disclaimer
+**Use at your own risk.** This project is provided without warranty of any kind. We take **no liability** for damage to equipment or property. Professional support is not offered, though we will do our best to help via GitHub Issues.
 
 (Some discussions started in the Hackaday thread here: http://hackaday.com/2014/11/27/improving-the-t-962-reflow-oven/ )
 
@@ -10,9 +15,14 @@ Welcome to the T-962 improvements wiki!
 - [[Serial Protocol]] — **developer reference**: all serial/binary commands, output formats, NV settings
 - [[Changelog]] — full release history and credits
 
-### New in v2.1.0 (March 2026)
-- **Dynamic Flash Profile Storage** — Store up to 30 additional profiles in the LPC2134's internal memory (Sector 19, 8KB). See [[Serial Protocol]] for the new `save flash` and `backup` commands.
-- **Linker-enforced Code Capping** — Firmware is now strictly capped at 120KB to reserve flash sectors for your data.
+### Latest Release: v2.2.1 (March 2026)
+- **Boot Crash Fix** — Resolved the DABT Data Abort that prevented the oven from booting.
+- **I2C Bus Timeout** — Added safety timeout to prevent hangs when optional hardware is absent.
+
+### Previous Milestones
+- **v2.2.0: Analytics** — Post-reflow analytics, fan kickstart, enhanced audio feedback.
+- **v2.1.1: Brand Launch** — Official project name change to **T-962 ReflowOS** by Schemara.com.
+- **v2.0.0: Safety & UX** — Thermal runaway protection, heater failure detection, and F/C unit toggle.
 
 > ⚠️ **Compatibility:** This firmware requires a T-962 with the **NXP LPC2134** MCU. Some 2024+ models ship with a different processor (V2.0 board) and are **not compatible**. Check your board before flashing — see [[Troubleshooting]] for details.
 
