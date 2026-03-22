@@ -146,7 +146,7 @@ Settings:
 1. Power-cycle the oven
 2. The new firmware should boot with a version string on screen
 3. Debug serial output is available at **115200 baud, 8N1** on the same serial port
-4. **If upgrading from stock or pre-v2.0 firmware:** connect via serial and run `factory reset` to clear stale EEPROM values, then reconfigure your settings
+4. **If upgrading from stock or pre-v2.0 firmware:** run `factory reset` via serial (115200 baud), or scroll to the last item in the **Setup** menu on the LCD and press **S**. Then reconfigure your TC offsets and other settings.
 
 ## Troubleshooting
 
