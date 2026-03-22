@@ -6,6 +6,23 @@ All releases of **T-962 ReflowOS**, from the original Unified Engineering projec
 
 ---
 
+## v2.3.0 — Flash Profile Storage (March 2026)
+
+Adds IAP (In-Application Programming) flash profile storage — up to 32 additional reflow profiles stored directly in the LPC2134's internal flash memory.
+
+### New Features
+- **Flash profile storage** — Store up to 32 custom reflow profiles in flash sector 10 (0x18000). Profiles persist across power cycles but are erased on firmware update. Use `backup` before reflashing.
+- **Serial commands** — `save flash N t1,t2,...,Name`, `delete flash N`, `list flash`
+- **Enhanced backup** — `backup` now dumps both EEPROM and flash profiles as restorable serial text
+
+### Technical Notes
+- IAP routines require MAM disabled, IRQs disabled, and top 256 bytes of RAM reserved (per NXP UM10120)
+- IAP command/result arrays placed in BSS (not stack) to avoid corruption from IAP's internal stack usage
+- Firmware limited to 96KB (sectors 0–9) to protect sector 10 profile data
+- Sector 1 was tested but fails due to `lpc21isp` interference during programming
+
+---
+
 ## v2.2.1 — Boot Crash Fix & Stability (March 2026)
 
 Critical bug fix release. Resolves the Data Abort boot loop that prevented the oven from starting.

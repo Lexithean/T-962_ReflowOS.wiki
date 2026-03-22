@@ -36,6 +36,17 @@ Text commands are newline-terminated ASCII strings. The oven echoes responses to
 | `export profile <id>` | Output in import-compatible format | Copy-paste round-trip |
 | `import profile N t,t,...` | Import comma-separated temps into CUSTOM#N | N = 1 or 2, max 48 values |
 | `name profile N <name>` | Rename CUSTOM#N (max 18 chars, RAM only) | `name profile 1 Lead-Free 245` |
+| `backup` | Dump all profiles (EEPROM + flash) as restorable text | Paste output back after reflash |
+
+#### Flash Profile Storage (v2.3.0+)
+
+Up to 32 additional profiles stored in MCU flash (sector 10). Persist across power cycles but are **erased on firmware update**.
+
+| Command | Description | Notes |
+|---------|-------------|-------|
+| `save flash N t,t,...,Name` | Save profile to flash slot N (0–31) | Name is after last comma |
+| `delete flash N` | Delete profile from flash slot N | |
+| `list flash` | List all valid flash profiles | Shows slot numbers and names |
 
 #### Profile Format
 

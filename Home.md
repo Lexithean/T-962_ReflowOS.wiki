@@ -15,11 +15,12 @@ This project is professionally maintained and funded by **[Schemara.com](https:/
 - [[Serial Protocol]] — **developer reference**: all serial/binary commands, output formats, NV settings
 - [[Changelog]] — full release history and credits
 
-### Latest Release: v2.2.1 (March 2026)
-- **Boot Crash Fix** — Resolved the DABT Data Abort that prevented the oven from booting.
-- **I2C Bus Timeout** — Added safety timeout to prevent hangs when optional hardware is absent.
+### Latest Release: v2.3.0 (March 2026)
+- **Flash Profile Storage** — Store up to 32 custom reflow profiles in MCU flash via IAP.
+- **Serial commands** — `save flash`, `delete flash`, `list flash`, enhanced `backup`.
 
 ### Previous Milestones
+- **v2.2.1: Boot Fix** — Resolved DABT Data Abort boot crash, added I2C bus timeout.
 - **v2.2.0: Analytics** — Post-reflow analytics, fan kickstart, enhanced audio feedback.
 - **v2.1.1: Brand Launch** — Official project name change to **T-962 ReflowOS** by Schemara.com.
 - **v2.0.0: Safety & UX** — Thermal runaway protection, heater failure detection, and F/C unit toggle.
