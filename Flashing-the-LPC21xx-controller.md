@@ -1,6 +1,8 @@
 > ⚠️ **Back up your stock firmware first!** See [[Backing Up Stock Firmware]] before flashing. The factory firmware is not publicly available and cannot be recovered without a backup.
 > 
 > ⚠️ **v2.1.0+ Users:** If you have any custom profiles stored in **Flash** (slots 0–29), they will be **ERASED** when you flash new firmware. Use the `backup` serial command first! See [[Serial Protocol]] for details.
+>
+> ⚠️ **Upgrading from stock or pre-v2.0 firmware:** The original factory firmware and older versions of the upstream UnifiedEngineering firmware use a different EEPROM layout. ReflowOS will **misinterpret** existing values as incorrect settings (wrong TC offsets, fan speeds, profile data, etc.). After your first boot, go into the settings menu and verify all values are sensible, particularly TC offsets and operational mode. A factory reset (erasing EEPROM) is recommended if you see strange behaviour.
 
 ## Download Firmware
 
