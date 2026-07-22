@@ -6,6 +6,42 @@ All releases of **T-962 ReflowOS**, from the original Unified Engineering projec
 
 ---
 
+## v2.4.0 — Fault Detection, Flash Integrity, Run Grading (July 2026)
+
+A feature release adding safety, reliability, and quality improvements on top of
+the v2.3.0 stability release. Every change was verified in a host simulator that
+runs the real firmware, and CI now runs native unit tests and static analysis.
+
+### Safety
+- **Thermocouple fault detection and stuck-low/dead-heater cutoff.** The
+  heater-failure detector now cuts heat and aborts instead of only warning. Full
+  heat for 30 s with under 5 C rise means either a dead heater/SSR or a control
+  thermocouple reading low while the oven is really hot; both are caught. This
+  closes the most dangerous failure mode, where a low-reading sensor let the PID
+  drive an invisible runaway. A working oven ramps far faster than 5 C / 30 s, so
+  it never false-trips.
+- **Thermocouple disagreement cutoff.** A left/right disagreement over 60 C during
+  a run aborts rather than regulating against a bad average.
+- All safety cutoffs abort through one path that kills the heater first, and the
+  abort screen shows the reason (THERMAL RUNAWAY, HEATER/SENSOR, TC DISAGREE).
+
+### Reliability
+- **Flash-profile checksums with write-verify.** Each stored block carries a
+  checksum, so a corrupt block (for example from a power cut mid-write) is ignored
+  on the next boot and the oven never runs a garbage profile. Writes are read back
+  and verified. Backward compatible with earlier profiles.
+
+### Usability
+- **Post-reflow run grading.** The completion screen adds a verdict graded against
+  the profile's intended peak: PROFILE MET, PEAK LOW, PEAK HIGH, or RAMP FAST. It
+  also no longer draws the summary over the profile graph.
+
+### Developer
+- **CI regression testing.** Native unit tests for the hardware-independent logic
+  and a cppcheck static-analysis pass run on every push and pull request.
+
+---
+
 ## v2.3.0 — Flash Profile Storage + Stability (re-released July 2026)
 
 This release keeps the flash-profile storage introduced earlier in the v2.3.0

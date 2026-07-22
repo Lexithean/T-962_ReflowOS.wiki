@@ -15,13 +15,14 @@ This project is professionally maintained and funded by **[Schemara.com](https:/
 - [[Serial Protocol]] — **developer reference**: all serial/binary commands, output formats, NV settings
 - [[Changelog]] — full release history and credits
 
-### Latest Release: v2.3.0 (Stability, July 2026)
-- **~30 verified bug fixes** across safety, control, flash storage, serial, and the UI, each tested in a host simulator that runs the real firmware. Supersedes the earlier unstable v2.3.0.
-- **Safety** — Always-on 280°C absolute over-temperature cutoff, plus fixes for false thermal-runaway aborts.
-- **Flash Profile Storage** — Store up to 32 custom reflow profiles in MCU flash via IAP (`save flash`, `delete flash`, `list flash`, enhanced `backup`).
-- **Docs** — Complete, screenshot-illustrated documentation rewrite.
+### Latest Release: v2.4.0 (Fault Detection & Flash Integrity, July 2026)
+- **Thermocouple fault detection** — cuts heat and aborts on a dead heater or a low-reading (loose/broken) control thermocouple, closing the most dangerous failure mode; plus a thermocouple-disagreement cutoff.
+- **Flash-profile checksums** — corrupt profile blocks are rejected on boot and writes are verified, so the oven never runs a garbage profile.
+- **Run grading** — the completion screen grades the run against the profile (PROFILE MET / PEAK LOW / PEAK HIGH / RAMP FAST).
+- **CI regression testing** — native unit tests and cppcheck run on every push and pull request.
 
 ### Previous Milestones
+- **v2.3.0: Stability** — ~30 verified bug fixes across safety, control, flash storage, serial, and the UI, plus a complete documentation rewrite.
 - **v2.2.1: Boot Fix** — Resolved DABT Data Abort boot crash, added I2C bus timeout.
 - **v2.2.0: Analytics** — Post-reflow analytics, fan kickstart, enhanced audio feedback.
 - **v2.1.1: Brand Launch** — Official project name change to **T-962 ReflowOS** by Schemara.com.
