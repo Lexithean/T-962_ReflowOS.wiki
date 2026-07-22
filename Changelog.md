@@ -6,20 +6,44 @@ All releases of **T-962 ReflowOS**, from the original Unified Engineering projec
 
 ---
 
-## v2.3.0 — Flash Profile Storage (March 2026)
+## v2.3.0 — Flash Profile Storage + Stability (re-released July 2026)
 
-Adds IAP (In-Application Programming) flash profile storage — up to 32 additional reflow profiles stored directly in the LPC2134's internal flash memory.
+This release keeps the flash-profile storage introduced earlier in the v2.3.0
+line and adds roughly 30 bug fixes across safety, control, storage, serial, and
+the UI, each verified in a host simulator that runs the real firmware. It
+supersedes the earlier, unstable v2.3.0 build. Run `backup` over serial before
+updating, since flash profiles are erased by a reflash.
 
-### New Features
-- **Flash profile storage** — Store up to 32 custom reflow profiles in flash sector 10 (0x18000). Profiles persist across power cycles but are erased on firmware update. Use `backup` before reflashing.
-- **Serial commands** — `save flash N t1,t2,...,Name`, `delete flash N`, `list flash`
-- **Enhanced backup** — `backup` now dumps both EEPROM and flash profiles as restorable serial text
+### Flash profile storage (from the original v2.3.0)
+- Store up to 32 custom reflow profiles in flash sector 10 (0x18000). Profiles persist across power cycles but are erased on firmware update.
+- Serial commands: `save flash N t1,t2,...,Name`, `delete flash N`, `list flash`.
+- `backup` dumps both EEPROM and flash profiles as restorable serial text.
+
+### Safety fixes
+- Added an absolute over-temperature cutoff at 280°C that is always on and fires even if the setpoint is corrupt, independent of the configurable runaway threshold.
+- Fixed false thermal-runaway aborts during preheat, on warm or back-to-back starts, and when the setpoint was stale.
+- Clamp corrupt or uninitialised profile setpoints so a blank profile can no longer command a runaway temperature.
+- The `enter isp` bootloader jump now keeps interrupts disabled, as NXP requires.
+
+### Control and reflow fixes
+- The reflow profile now starts at its first point instead of skipping the opening ramp after preheat.
+- Bake timers up to 36 hours now expire reliably (a counter wrap previously stopped bakes over about 4.5 hours from ending).
+- Bang-bang and PID auto-tune now time out and abort cleanly instead of deadlocking if a phase stalls.
+- The one-argument `bake <temp>` command is now deterministic.
+
+### Flash, serial, and UI fixes
+- Flash-profile selection persists across a reboot; `save flash` keeps the profile name; `delete flash` reports success correctly; overwriting the selected slot runs the new curve; `backup` includes both CUSTOM profiles.
+- Short commands such as `?` are handled, an overlong serial line no longer wedges the console, and a line-buffer overrun and a binary-command stack overflow are fixed.
+- Fahrenheit mode is now consistent and safe across every screen (setpoints are always commanded in Celsius underneath); the About screen and main-menu text render cleanly; the default thermocouple offset is 0.00°C; the screensaver wakes on any key.
+
+### Build and documentation
+- Resolved a flash-size overflow so the firmware links with headroom to spare.
+- Complete documentation rewrite: a screenshot-illustrated user guide plus profile, calibration, settings, serial, safety, building, and troubleshooting references.
 
 ### Technical Notes
-- IAP routines require MAM disabled, IRQs disabled, and top 256 bytes of RAM reserved (per NXP UM10120)
-- IAP command/result arrays placed in BSS (not stack) to avoid corruption from IAP's internal stack usage
-- Firmware limited to 96KB (sectors 0–9) to protect sector 10 profile data
-- Sector 1 was tested but fails due to `lpc21isp` interference during programming
+- IAP routines require MAM disabled, IRQs disabled, and the top 256 bytes of RAM reserved (per NXP UM10120).
+- IAP command/result arrays are placed in BSS (not stack) to avoid corruption from IAP's internal stack usage.
+- Firmware is limited to 96KB (sectors 0-9) to protect sector 10 profile data.
 
 ---
 

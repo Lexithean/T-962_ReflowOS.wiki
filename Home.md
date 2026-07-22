@@ -15,9 +15,11 @@ This project is professionally maintained and funded by **[Schemara.com](https:/
 - [[Serial Protocol]] — **developer reference**: all serial/binary commands, output formats, NV settings
 - [[Changelog]] — full release history and credits
 
-### Latest Release: v2.3.0 (March 2026)
-- **Flash Profile Storage** — Store up to 32 custom reflow profiles in MCU flash via IAP.
-- **Serial commands** — `save flash`, `delete flash`, `list flash`, enhanced `backup`.
+### Latest Release: v2.3.0 (Stability, July 2026)
+- **~30 verified bug fixes** across safety, control, flash storage, serial, and the UI, each tested in a host simulator that runs the real firmware. Supersedes the earlier unstable v2.3.0.
+- **Safety** — Always-on 280°C absolute over-temperature cutoff, plus fixes for false thermal-runaway aborts.
+- **Flash Profile Storage** — Store up to 32 custom reflow profiles in MCU flash via IAP (`save flash`, `delete flash`, `list flash`, enhanced `backup`).
+- **Docs** — Complete, screenshot-illustrated documentation rewrite.
 
 ### Previous Milestones
 - **v2.2.1: Boot Fix** — Resolved DABT Data Abort boot crash, added I2C bus timeout.
